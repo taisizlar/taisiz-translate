@@ -1,0 +1,100 @@
+name: Build Plugin Package
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Validate and package plugin
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          import pathlib
+          import struct
+          import zipfile
+
+          root = pathlib.Path(".")
+          manifest_path = root / "plugin.json"
+          skill_path = root / "skills/taisiz-translation/SKILL.md"
+          icon_path = root / "assets/icon.png"
+          license_path = root / "LICENSE"
+
+          for path in (manifest_path, skill_path, icon_path, license_path):
+              if not path.is_file():
+                  raise SystemExit(f"Missing required file: {path}")
+
+          manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+          assert manifest.get("$schema") == "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
+          assert manifest.get("name") == "taisiz-translate"
+          assert manifest.get("version") == "0.1.0"
+          interface = manifest["extensions"]["com.openai"]["interface"]
+          for key in ("displayName", "shortDescription", "longDescription", "category",
+                      "websiteURL", "supportURL", "privacyPolicyURL", "termsOfServiceURL"):
+              assert interface.get(key), f"Missing interface field: {key}"
+          for key in ("websiteURL", "supportURL", "privacyPolicyURL", "termsOfServiceURL"):
+              assert interface[key].startswith("https://"), f"{key} must use HTTPS"
+          assert interface["displayName"] == "taisiz Translate"
+          assert len(interface["displayName"]) <= 30
+          assert len(interface["shortDescription"]) <= 30
+          prompts = manifest["extensions"]["com.openai"]["review"]["prompts"]
+          assert isinstance(prompts, list) and len(prompts) >= 3
+          assert manifest["extensions"]["com.openai"]["publication"]["release_notes"]
+
+          skill = skill_path.read_text(encoding="utf-8")
+          assert skill.startswith("---\\n") and "\\n---" in skill[4:], "Missing YAML frontmatter"
+          frontmatter = skill.split("---", 2)[1]
+          assert any(line.startswith("name:") for line in frontmatter.splitlines())
+          assert any(line.startswith("description:") for line in frontmatter.splitlines())
+
+          icon = icon_path.read_bytes()
+          assert icon[:8] == b"\\x89PNG\\r\\n\\x1a\\n", "Icon is not a PNG"
+          width, height = struct.unpack(">II", icon[16:24])
+          assert width >= 256 and height >= 256 and width == height, "Icon must be square and at least 256x256"
+          assert len(icon) <= 5 * 1024 * 1024, "Icon exceeds 5 MiB"
+
+          package_root = pathlib.Path("dist/taisiz-translate")
+          (package_root / "assets").mkdir(parents=True, exist_ok=True)
+          (package_root / "skills/taisiz-translation").mkdir(parents=True, exist_ok=True)
+          for source, destination in (
+              (manifest_path, package_root / "plugin.json"),
+              (license_path, package_root / "LICENSE"),
+              (icon_path, package_root / "assets/icon.png"),
+              (skill_path, package_root / "skills/taisiz-translation/SKILL.md"),
+          ):
+              destination.write_bytes(source.read_bytes())
+
+          archive = pathlib.Path("dist/taisiz-translate-0.1.0.zip")
+          with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+              for path in sorted(package_root.rglob("*")):
+                  if path.is_file():
+                      zf.write(path, path.relative_to(package_root.parent))
+
+          with zipfile.ZipFile(archive) as zf:
+              names = zf.namelist()
+              assert names and all(name.startswith("taisiz-translate/") for name in names)
+              assert "taisiz-translate/plugin.json" in names
+              assert "taisiz-translate/skills/taisiz-translation/SKILL.md" in names
+          print(f"Package created: {archive} ({archive.stat().st_size} bytes)")
+          PY
+
+      - name: Upload package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: taisiz-translate-0.1.0
+          path: dist/taisiz-translate-0.1.0.zip
+          if-no-files-found: error
+          retention-days: 14
