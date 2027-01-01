@@ -1,0 +1,31 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "name": "Mahdi Abdi"
+  },
+  "description": "Next-generation AI translation that converts text into clear, fluent language while preserving original intent.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "brandColor": "#713BEE",
+        "capabilities": [
+          "Conversation"
+        ],
+        "category": "Communication",
+        "composerIcon": "./assets/icon.png",
+        "defaultPrompt": [
+          "Translate this text naturally and preserve its original tone.",
+          "Detect the language and ask me for a target language if needed.",
+          "Review and refine this translation for natural fluency."
+        ],
+        "developerName": "Mahdi Abdi",
+        "displayName": "taisiz Translate",
+        "logo": "./assets/icon.png",
+        "longDescription": "Next-generation AI translation that converts text into clear, fluent language while preserving original intent. Automatically detects the source language, asks for a target language when needed, and produces natural, context-aware translations that preserve tone, intent, and cultural nuance.",
+        "shortDescription": "Natural AI translation"
+      }
+    }
+  },
+  "name": "taisiz-translate",
+  "version": "0.1.0"
+}
