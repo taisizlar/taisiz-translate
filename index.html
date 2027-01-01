@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#713BEE">
+  <meta name="description" content="taisiz Translate is a free, open-source AI translation plugin that preserves meaning, tone, intent, and cultural nuance.">
+  <title>taisiz Translate — Translate naturally. Preserve meaning.</title>
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <style>
+    :root{color-scheme:dark;--bg:#0d0b14;--panel:#171321;--text:#f7f4ff;--muted:#b8afc9;--accent:#a78bfa;--line:#302742}
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(ellipse at 50% -20%,#38205f 0,transparent 55%),var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}
+    a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+    .wrap{width:min(980px,calc(100% - 40px));margin:auto}
+    header{display:flex;align-items:center;justify-content:space-between;padding:24px 0}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:750;letter-spacing:.2px;color:var(--text)}
+    .brand img{width:42px;height:42px;border-radius:13px}
+    nav{display:flex;gap:22px;font-size:14px}
+    .hero{padding:92px 0 76px;text-align:center}
+    .eyebrow{display:inline-block;border:1px solid #59427c;background:#241a35;color:#d8c8ff;border-radius:999px;padding:5px 13px;font-size:13px}
+    h1{font-size:clamp(42px,8vw,76px);line-height:1.08;letter-spacing:-2.5px;margin:24px 0 18px}
+    h1 span{color:var(--accent)}
+    .lead{max-width:660px;margin:0 auto;color:var(--muted);font-size:clamp(17px,2.5vw,20px)}
+    .actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:32px}
+    .btn{display:inline-block;padding:12px 19px;border-radius:12px;font-weight:700;border:1px solid var(--line)}
+    .primary{background:#713BEE;color:white;border-color:#713BEE}.secondary{background:#191423;color:var(--text)}
+    section{padding:36px 0}
+    h2{font-size:27px;letter-spacing:-.5px;margin:0 0 12px}
+    .section-lead{color:var(--muted);margin:0 0 24px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .card{background:linear-gradient(145deg,#1b1727,#13101b);border:1px solid var(--line);border-radius:18px;padding:22px}
+    .card h3{margin:0 0 8px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:14px}
+    .symbol{font-size:23px;margin-bottom:12px}
+    .license{border:1px solid var(--line);border-radius:18px;padding:24px;background:#15111f}
+    footer{border-top:1px solid var(--line);margin-top:55px;padding:25px 0 38px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    @media(max-width:680px){header{align-items:flex-start;gap:16px;flex-direction:column}nav{gap:16px;flex-wrap:wrap}.hero{padding:65px 0 50px}.grid{grid-template-columns:1fr}h1{letter-spacing:-1.5px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./"><img src="assets/icon.png" alt="">taisiz Translate</a>
+      <nav aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+        <a href="https://github.com/taisizlar/taisiz-translate">GitHub</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <span class="eyebrow">Free · Open Source · GPL-3.0</span>
+        <h1>Translate naturally.<br><span>Preserve meaning.</span></h1>
+        <p class="lead">A thoughtful AI translation plugin designed to keep the meaning, tone, intent, and cultural nuance of every message.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/taisizlar/taisiz-translate">Explore the project</a>
+          <a class="btn secondary" href="https://github.com/taisizlar/taisiz-translate/blob/main/LICENSE">Read the license</a>
+        </div>
+      </section>
+      <section id="features">
+        <h2>Translation that keeps the details</h2>
+        <p class="section-lead">Clear, fluent results without losing what makes the original text yours.</p>
+        <div class="grid">
+          <article class="card"><div class="symbol">🌐</div><h3>Automatic detection</h3><p>Identifies the source language and asks for your target language when it is not specified.</p></article>
+          <article class="card"><div class="symbol">✍️</div><h3>Natural wording</h3><p>Uses fluent, idiomatic phrasing while staying faithful to the original meaning and intent.</p></article>
+          <article class="card"><div class="symbol">🎯</div><h3>Nuance preserved</h3><p>Respects tone, register, cultural context, names, numbers, dates, and formatting.</p></article>
+        </div>
+      </section>
+      <section id="about">
+        <div class="license">
+          <h2>Free means free.</h2>
+          <p class="section-lead">taisiz Translate is free to use and open source under the GNU General Public License v3.0. You can inspect the source, share it, and build upon it under the license terms.</p>
+          <p><a href="https://github.com/taisizlar/taisiz-translate">Source code on GitHub ↗</a> · <a href="https://github.com/taisizlar/taisiz-translate/blob/main/LICENSE">GNU GPL-3.0 ↗</a></p>
+          <p><strong>Developer:</strong> Mahdi Abdi</p>
+        </div>
+      </section>
+    </main>
+    <footer><span>© 2027 taisiz Translate</span><span>Made to translate naturally and preserve meaning.</span></footer>
+  </div>
+</body>
+</html>
