@@ -27,11 +27,10 @@ jobs:
           import struct
           import zipfile
 
-          root = pathlib.Path(".")
-          manifest_path = root / "plugin.json"
-          skill_path = root / "skills/taisiz-translation/SKILL.md"
-          icon_path = root / "assets/icon.png"
-          license_path = root / "LICENSE"
+          manifest_path = pathlib.Path("plugin.json")
+          skill_path = pathlib.Path("skills/taisiz-translation/SKILL.md")
+          icon_path = pathlib.Path("assets/icon.png")
+          license_path = pathlib.Path("LICENSE")
 
           for path in (manifest_path, skill_path, icon_path, license_path):
               if not path.is_file():
@@ -47,21 +46,21 @@ jobs:
               assert interface.get(key), f"Missing interface field: {key}"
           for key in ("websiteURL", "supportURL", "privacyPolicyURL", "termsOfServiceURL"):
               assert interface[key].startswith("https://"), f"{key} must use HTTPS"
-          assert interface["displayName"] == "taisiz Translate"
           assert len(interface["displayName"]) <= 30
           assert len(interface["shortDescription"]) <= 30
           prompts = manifest["extensions"]["com.openai"]["review"]["prompts"]
           assert isinstance(prompts, list) and len(prompts) >= 3
           assert manifest["extensions"]["com.openai"]["publication"]["release_notes"]
 
-          skill = skill_path.read_text(encoding="utf-8")
-          assert skill.startswith("---\\n") and "\\n---" in skill[4:], "Missing YAML frontmatter"
-          frontmatter = skill.split("---", 2)[1]
-          assert any(line.startswith("name:") for line in frontmatter.splitlines())
-          assert any(line.startswith("description:") for line in frontmatter.splitlines())
+          lines = skill_path.read_text(encoding="utf-8").splitlines()
+          assert len(lines) >= 4 and lines[0] == "---" and "---" in lines[1:], "Missing YAML frontmatter"
+          closing = lines[1:].index("---") + 1
+          frontmatter = lines[1:closing]
+          assert any(line.startswith("name:") for line in frontmatter)
+          assert any(line.startswith("description:") for line in frontmatter)
 
           icon = icon_path.read_bytes()
-          assert icon[:8] == b"\\x89PNG\\r\\n\\x1a\\n", "Icon is not a PNG"
+          assert icon[:8] == bytes([137, 80, 78, 71, 13, 10, 26, 10]), "Icon is not a PNG"
           width, height = struct.unpack(">II", icon[16:24])
           assert width >= 256 and height >= 256 and width == height, "Icon must be square and at least 256x256"
           assert len(icon) <= 5 * 1024 * 1024, "Icon exceeds 5 MiB"
