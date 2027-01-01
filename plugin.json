@@ -22,7 +22,23 @@
         "displayName": "taisiz Translate",
         "logo": "./assets/icon.png",
         "longDescription": "Next-generation AI translation that converts text into clear, fluent language while preserving original intent. Automatically detects the source language, asks for a target language when needed, and produces natural, context-aware translations that preserve tone, intent, and cultural nuance.",
-        "shortDescription": "Natural AI translation"
+        "shortDescription": "Natural AI translation",
+        "websiteURL": "https://taisizlar.github.io/taisiz-translate/",
+        "supportURL": "https://github.com/taisizlar/taisiz-translate/issues",
+        "privacyPolicyURL": "https://taisizlar.github.io/taisiz-translate/privacy.html",
+        "termsOfServiceURL": "https://taisizlar.github.io/taisiz-translate/terms.html"
+      },
+      "review": {
+        "prompts": [
+          "Translate this paragraph into Persian while keeping its friendly, casual tone.",
+          "What language is this text written in? Translate it into English.",
+          "Translate this message into Japanese, preserving names, dates, and formatting.",
+          "I forgot to specify a target language. What do you need from me?",
+          "Can you make this translation sound more natural without changing its meaning?"
+        ]
+      },
+      "publication": {
+        "release_notes": "Initial public release of taisiz Translate: a free, open-source ChatGPT translation skill with automatic source-language detection and natural, context-aware translations that preserve meaning, tone, intent, and cultural nuance."
       }
     }
   },
